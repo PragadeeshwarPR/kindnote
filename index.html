@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>kindnote</title>
+  <meta name="description" content="Small notes, kind words. A gentle notes app that works offline.">
+  <meta name="theme-color" content="#f7f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a17" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="kindnote">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="30" height="30">
+      <span>kindnote</span>
+    </div>
+    <div class="top-actions">
+      <button id="installBtn" class="btn ghost" hidden>Install app</button>
+      <div class="menu-wrap">
+        <button id="menuBtn" class="icon-btn" aria-label="More options" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+        </button>
+        <div id="menu" class="menu" hidden>
+          <button id="exportBtn" type="button">Export notes (backup)</button>
+          <button id="importBtn" type="button">Import notes</button>
+        </div>
+      </div>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="composer" aria-label="New note">
+      <p class="prompt" id="prompt"></p>
+      <textarea id="newNote" rows="3" placeholder="Write something kind…" aria-label="New note text"></textarea>
+      <div class="composer-row">
+        <div class="moods" id="newMoods" role="group" aria-label="Mood"></div>
+        <button id="saveBtn" class="btn primary" disabled>Save note</button>
+      </div>
+    </section>
+
+    <section class="tools" aria-label="Find notes">
+      <input type="search" id="search" placeholder="Search your notes" aria-label="Search notes">
+      <div class="filters" id="filters" role="group" aria-label="Filter by mood"></div>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul id="list" class="list"></ul>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title" id="emptyTitle"></p>
+      <p class="empty-sub" id="emptySub"></p>
+    </div>
+  </main>
+
+  <dialog id="editor" aria-label="Edit note">
+    <form method="dialog" class="editor">
+      <div class="editor-head">
+        <span class="editor-date" id="editorDate"></span>
+        <button type="button" id="pinBtn" class="icon-btn" aria-pressed="false" aria-label="Pin note" title="Pin note">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 3l7 7-3 1-4 4 1 5-2 1-4-5-5 5-1-1 5-5-5-4 1-2 5 1 4-4z"/></svg>
+        </button>
+      </div>
+      <textarea id="editText" aria-label="Note text"></textarea>
+      <div class="moods" id="editMoods" role="group" aria-label="Mood"></div>
+      <div class="editor-actions">
+        <button type="button" id="deleteBtn" class="btn danger">Delete</button>
+        <button type="submit" class="btn primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMsg"></span>
+    <button id="toastAction" class="toast-action" hidden></button>
+  </div>
+</body>
+</html>
